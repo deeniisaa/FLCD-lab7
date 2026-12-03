@@ -1,0 +1,45 @@
+
+
+
+Syntactic:
+
+<program> ::= <stmt_list>
+<stmt_list> ::= <stmt> ; <stmt_list> | epsilon
+<non_empty_stmt_list> ::= <stmt> ; <stmt_list>
+<stmt> ::= <conditional> | <assignment> | <stroke> | <loop> | <input> | <output>
+<type> ::= <user_type> | <tool_type>
+<simple_assignment> ::= pencil <ID> size <pencil_size> | pen <ID> size <pen_size> |
+marker <ID> size <marker_size> | crayon <ID> size <crayon_size> | brush <ID> size <brush_size>
+<user_assignment> ::= <user_type> <ID> size <number>
+<assignment> ::= <simple_assignment> | <user_assignment>
+<conditional> ::= if <cond> then <non_empty_stmt_list> <else_part> end
+<else_part> ::= else <stmt_list> | epsilon
+<cond> ::= <ID> <operator> <ID> | <ID> <operator> <all_numbers>
+<input> ::= input <type> <ID>
+<output> ::= show <ID>
+<loop> ::= for <number> times draw <non_empty_stmt_list> stop | fill <ID> draw <non_empty_stmt_list> stop
+<stroke> ::= stroke <ID> on <ID>
+
+
+
+
+Lexic:
+
+<tool_type> ::= pen | pencil | marker | brush | crayon
+<user_type> ::= paper
+<pencil_size> ::= 1 | 2 | 3
+<pen_size> ::= 2 | 3 | 4 | 5
+<marker_size> ::= 3 | 4 | 5 | 6 | 7
+<crayon_size> ::= 5 | 6 | 7 | 8 | 9
+<brush_size> ::= 7 | 8 | 9 | 10 | 11
+<ID> ::= <word> | <word> <sep> <ID>
+<word> ::= <alpha> | <alpha> <word>
+<sep> ::= _ | _ <sep>
+<alpha> ::= a | b | ... | z | A | ... | Z
+<number> ::= <non_zero_digit> <digits> | <non_zero_digit>
+<all_numbers> ::= <number> | 0
+<digits> ::= <digit> <digits> | <digit>
+<non_zero_digit> ::= 1 | 2 | ... | 9
+<digit> ::= <non_zero_digit> | 0
+<operator> ::= bigger | smaller | equal | not_equal | bigger_equal | smaller_equal
+
