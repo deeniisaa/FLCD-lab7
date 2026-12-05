@@ -1,0 +1,26 @@
+pen p size 2;
+marker m size 5;
+
+input paper canvas;
+
+fill canvas draw
+	if canvas bigger_equal 100 then
+		for 5 times draw
+			stroke m on canvas;
+		stop;
+	end;
+	stroke p on canvas;
+stop;
+
+paper c_two size 10;
+
+fill c_two draw
+	if c_two bigger 5 then
+		stroke m on c_two;
+	else
+		stroke p on c_two;
+	end;
+stop;
+
+show canvas;
+show c_two;

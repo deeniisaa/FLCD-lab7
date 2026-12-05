@@ -1,0 +1,63 @@
+
+pen yellow size 3;
+pencil black size 3;
+marker neon_pink size 7;
+crayon red size 5;
+brush blue size 10;
+brush orange size 11;
+
+input pen white;
+
+paper canvas_red size 100;
+
+input paper canvas_blue;
+
+for 10 times draw
+	if canvas_red bigger_equal blue then
+		stroke blue on canvas_red;
+	else
+		stroke black on canvas_red;
+	end;
+
+	if white bigger yellow then
+		if canvas_blue smaller 50 then
+			stroke white on canvas_blue;
+		else
+		 if canvas_blue equal 50 then
+			 stroke neon_pink on canvas_blue;
+		 else
+			 stroke orange on canvas_blue;
+		 end;
+		end;
+	else
+		stroke yellow on canvas_blue;
+	end;
+stop;
+
+if white bigger 3 then
+	stroke white on canvas_red;
+end;
+
+fill canvas_red draw
+	if yellow smaller_equal black then
+		stroke yellow on canvas_red;
+	else
+		stroke black on canvas_red;
+	end;
+stop;
+
+fill canvas_blue draw
+	if blue not_equal orange then
+		if orange smaller canvas_blue then
+			stroke orange on canvas_blue;
+		else
+			stroke red on canvas_blue;
+		end;
+	else
+		stroke white on canvas_blue;
+	end;
+stop;
+
+show white;
+show canvas_red;
+show canvas_blue;
