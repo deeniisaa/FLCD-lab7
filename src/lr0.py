@@ -97,3 +97,16 @@ class LR0Parser:
                 reductions.append(act[1])
             else:
                 raise SyntaxError(f"Unexpected '{tok}' at token {i}")
+
+    def derivations(self, production_numbers):
+        start_symbol = self.g.productions[0][1][0]
+        form = [start_symbol]
+        forms = [form]
+        for p in production_numbers:
+            lhs, rhs = self.g.productions[p]
+            position = max(i for i, symbol in enumerate(form) if symbol in self.g.nonterminals)
+            if form[position] != lhs:
+                raise ValueError(f"Production {p} cannot be applied to: {' '.join(form)}")
+            form = form[:position] + list(rhs) + form[position + 1:]
+            forms.append(form)
+        return forms
